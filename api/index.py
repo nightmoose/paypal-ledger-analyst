@@ -3,7 +3,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, JSONResponse
 from pydantic import BaseModel
-from ledger import agent, actions, costguard
+from ledger import agent, actions, costguard, judge
 
 app = FastAPI(title="PayPal Ledger Analyst")
 STATIC = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "static", "index.html")
@@ -27,6 +27,15 @@ class Ask(BaseModel):
 
 class Confirm(BaseModel):
     token: str
+
+
+class JudgeRun(BaseModel):
+    scenario_id: str
+
+
+class JudgeResolve(BaseModel):
+    token: str
+    action: str  # "confirm" | "approve_hold" | "void_hold"
 
 
 @app.get("/", response_class=HTMLResponse)
@@ -57,6 +66,28 @@ def ask(body: Ask, req: Request):
 @app.post("/api/confirm")
 def confirm(body: Confirm):
     try:
-        return {"log": actions.execute(body.token, store())}
+        return actions.execute(body.token, store())
+    except ValueError as e:
+        return JSONResponse({"error": str(e)}, status_code=400)
+
+
+@app.get("/api/judge/scenarios")
+def judge_scenarios():
+    """No login, no ANTHROPIC_API_KEY, no PayPal credentials required."""
+    return judge.list_scenarios()
+
+
+@app.post("/api/judge/run")
+def judge_run(body: JudgeRun):
+    try:
+        return judge.run_scenario(body.scenario_id)
+    except ValueError as e:
+        return JSONResponse({"error": str(e)}, status_code=400)
+
+
+@app.post("/api/judge/resolve")
+def judge_resolve(body: JudgeResolve):
+    try:
+        return judge.resolve(body.token, body.action, store())
     except ValueError as e:
         return JSONResponse({"error": str(e)}, status_code=400)

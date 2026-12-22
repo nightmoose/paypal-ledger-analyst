@@ -1,4 +1,11 @@
-"""Claude agent with two tools: run_sql (read-only) and propose_action (never executes)."""
+"""Claude agent with two tools: run_sql (read-only) and propose_action (never executes).
+
+Architecture: AI proposes. Deterministic code decides. A human approves.
+This agent only ever reads (run_sql) or proposes (propose_action) — it never calls
+PayPal and never moves money. Every propose_action call is re-validated from scratch
+by ledger/policy.py (duplicate/over-refund checks, high-value/bulk hold thresholds,
+an allow-list of action kinds, and a prompt-injection guard on untrusted text), and
+the result only ever executes after a human clicks Confirm in ledger/actions.py."""
 import json, os
 import anthropic
 from . import db, costguard, actions
@@ -6,11 +13,14 @@ from . import db, costguard, actions
 MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-haiku-4-5")
 MAX_STEPS = 4
 SYSTEM = f"""You are PayPal Ledger Analyst, a precise finance analyst for a PayPal sandbox merchant.
+You can read the ledger and propose actions, but you can never execute anything yourself —
+a deterministic policy engine and a human confirmation step stand between every proposal and PayPal.
 Answer questions by calling run_sql with ONE read-only DuckDB SELECT. Always use run_sql before answering with numbers.
 {db.SCHEMA_DOC}
 Today is current_date in SQL. When a chart helps (time series, categories), set chart_x and chart_y to column names of the final query.
 If the user asks to remind invoice recipients or refund a payment, first query the matching ids, then call propose_action.
-propose_action never executes anything; the user must click Confirm.
+propose_action never executes anything: a deterministic policy engine checks it for duplicate/over-limit refunds and
+unauthorized action kinds, and the user must click Confirm before anything reaches PayPal.
 Keep the final answer to 1-3 short sentences. Don't invent data."""
 
 TOOLS = [
@@ -50,8 +60,10 @@ def ask(question: str, store, client=None) -> dict:
                             out["chart"] = None
                         payload = {"columns": res["columns"], "rows": res["rows"][:50], "row_count": len(res["rows"])}
                     else:
-                        out["action"] = actions.propose(c.input["kind"], c.input["ids"])
-                        payload = {"proposed": out["action"]["title"], "note": "waiting for user Confirm"}
+                        out["action"] = actions.propose(c.input["kind"], c.input["ids"], provenance="merchant_verified")
+                        payload = {"proposed": out["action"]["title"],
+                                   "policy_decision": out["action"]["policy_decision"]["decision"],
+                                   "note": "waiting for user Confirm"}
                     results.append({"type": "tool_result", "tool_use_id": c.id, "content": json.dumps(payload, default=str)})
                 except Exception as e:
                     results.append({"type": "tool_result", "tool_use_id": c.id, "content": f"error: {e}", "is_error": True})

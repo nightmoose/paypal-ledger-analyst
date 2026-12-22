@@ -8,25 +8,79 @@
 h3{margin:0 0 10px;font-size:14px;color:#556;text-transform:uppercase;letter-spacing:.5px}
 .ask{display:flex;gap:10px}.ask input{flex:1;font-size:17px;padding:12px;border:2px solid #0070e0;border-radius:8px}
 .btn{background:#0070e0;color:#fff;border:0;border-radius:8px;padding:12px 22px;font-size:16px;font-weight:700;cursor:pointer}
-.btn:disabled{opacity:.55;cursor:default}.btn.gray{background:#dde2ea;color:#333}
-pre{margin:0;background:#0f1729;color:#cde3ff;padding:12px;border-radius:8px;font-size:13px;line-height:1.5;white-space:pre-wrap;overflow:auto}
+.btn:disabled{opacity:.55;cursor:default}.btn.gray{background:#dde2ea;color:#333}.btn.danger{background:#c0392b}.btn.sm{padding:8px 16px;font-size:14px}
+pre{margin:0;background:#0f1729;color:#cde3ff;padding:12px;border-radius:8px;font-size:12.5px;line-height:1.5;white-space:pre-wrap;overflow:auto}
 table{width:100%;border-collapse:collapse;font-size:13.5px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #e6e9ef}th{background:#f0f3f8}
 .red{color:#c0392b;font-weight:700}.ok{color:#7ee787}.bad{color:#ff7b72}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chip{background:#eef4fd;color:#003087;border:1px solid #cfe0f7;border-radius:16px;padding:6px 12px;font-size:13px;cursor:pointer}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.grid2{grid-template-columns:1fr}}
 .answer{font-size:16px;line-height:1.45;white-space:pre-line}.hide{display:none}.tblwrap{max-height:420px;overflow:auto}
 .action{border:2px solid #ffc439}.title{font-size:20px;font-weight:700;margin-bottom:10px}.muted{font-size:13px;color:#556}
+.hero{background:linear-gradient(135deg,#003087,#001a4d);color:#fff;border-radius:14px;padding:26px 30px}
+.hero h1{margin:0 0 8px;font-size:26px}.hero p{margin:0;opacity:.9;font-size:15px;max-width:760px}
+.hero .flow{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap;font-size:13.5px}
+.flow span{background:#ffffff22;border:1px solid #ffffff44;border-radius:20px;padding:6px 14px}
+.persona{display:flex;gap:16px;align-items:flex-start;margin-top:16px;background:#ffffff14;border-radius:10px;padding:14px 16px}
+.persona .ava{width:46px;height:46px;border-radius:50%;background:#ffc439;color:#222;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center;flex:none}
+.persona b{display:block;font-size:15px}.persona .biz{opacity:.85;font-size:13px}.persona p{margin:6px 0 0;font-size:13.5px;opacity:.92}
+.scenGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}@media(max-width:900px){.scenGrid{grid-template-columns:1fr}}
+.scen{background:#fff;color:#1a2233;border-radius:10px;padding:14px;cursor:pointer;border:2px solid transparent;transition:border-color .15s}
+.scen:hover{border-color:#0070e0}.scen.active{border-color:#ffc439}
+.scen .n{display:inline-block;background:#003087;color:#fff;font-size:11px;font-weight:700;border-radius:10px;padding:2px 8px;margin-bottom:8px}
+.scen .t{font-size:14.5px;font-weight:700;margin-bottom:4px}.scen .d{font-size:12.5px;color:#556;line-height:1.35}
+.badgeset{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.dbadge{font-size:12px;font-weight:700;padding:4px 11px;border-radius:12px;letter-spacing:.3px}
+.dbadge.ALLOW{background:#d9f7e4;color:#0a6e3a}.dbadge.ALLOW_WITH_CONFIRM{background:#fff2cc;color:#8a6500}
+.dbadge.HOLD_REQUIRED{background:#ffe2c2;color:#9a4a00}.dbadge.BLOCK{background:#fde0df;color:#a1281f}
+.risk{font-size:11px;font-weight:700;padding:3px 9px;border-radius:10px;background:#eef1f6;color:#44506b}
+.rule{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid #eef1f6;font-size:13px}
+.rule:last-child{border-bottom:0}.rchip{flex:none;font-size:11px;font-weight:700;border-radius:8px;padding:3px 8px;min-width:46px;text-align:center}
+.rchip.PASS{background:#d9f7e4;color:#0a6e3a}.rchip.WARN{background:#fff2cc;color:#8a6500}.rchip.BLOCK{background:#fde0df;color:#a1281f}
+.ruletxt b{display:block;font-size:12.5px;color:#334}.ruletxt span{color:#556;font-size:12.5px}
+.quote{background:#fff7e0;border-left:3px solid #ffc439;padding:10px 12px;font-size:13.5px;font-style:italic;border-radius:0 6px 6px 0;margin-bottom:10px}
+.apicall{border:1px solid #e6e9ef;border-radius:8px;padding:10px 12px;margin-bottom:10px}
+.apicall .line{font-family:monospace;font-size:12.5px;margin-bottom:6px}.noapi{font-size:13px;color:#7a6b00;background:#fff7e0;border-radius:8px;padding:10px 12px}
+.reason{font-size:13.5px;margin-bottom:10px;color:#334}
 </style></head><body>
 <div class="top"><b>PayPal Ledger Analyst</b><span class="badge">SANDBOX</span><span style="margin-left:auto;opacity:.8">Sample data · sandbox merchant</span></div>
 <div class="wrap">
- <div class="card"><form class="ask" id="f"><input id="q" placeholder="Ask your PayPal ledger anything…" autocomplete="off"><button class="btn" id="go">Ask</button></form>
+
+ <div class="hero">
+  <h1>AI proposes. Deterministic code decides. A human approves.</h1>
+  <p>The Claude agent can only read the ledger (one SELECT at a time) or propose an action. Every proposal — refund,
+   invoice reminder, hold capture, hold void — is re-checked from scratch by a deterministic policy engine before any
+   signed token is honored, and nothing ever reaches PayPal until a human clicks Confirm.</p>
+  <div class="flow"><span>🤖 AI reads + proposes</span><span>→</span><span>⚙️ Policy engine decides</span><span>→</span><span>🧑 Human approves</span><span>→</span><span>💳 PayPal API</span></div>
+  <div class="persona"><div class="ava">EV</div><div>
+   <b>Judge Mode · No Login Required</b><span class="biz" id="personaBiz">Elena Vasquez · Solis Ceramic Studio · Austin, TX</span>
+   <p id="personaSummary">Loading persona…</p></div></div>
+  <div class="scenGrid" id="scenGrid"></div>
+ </div>
+
+ <div class="card hide" id="judgeCard">
+  <h3 id="judgeTitle">Judge Mode Result</h3>
+  <div class="answer" id="judgeAnswer"></div>
+  <div id="judgeQuote"></div>
+  <div class="tblwrap" id="judgeExtra"></div>
+  <div class="grid2 hide" id="judgeSqlRow"><div class="card"><h3>Generated SQL</h3><pre id="judgeSql"></pre></div>
+   <div class="card" id="judgeChartCard"><h3 id="judgeChartTitle">Chart</h3><div id="judgeChart"></div></div></div>
+  <div class="tblwrap hide" id="judgeResWrap"><div id="judgeRes"></div></div>
+  <div id="judgePolicy" style="margin-top:14px"></div>
+  <div id="judgeApi" style="margin-top:14px"></div>
+  <div id="judgeActions" style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"></div>
+  <div class="tblwrap hide" id="judgeLogWrap" style="margin-top:14px"><h3>Sandbox result log</h3><pre id="judgeLog"></pre></div>
+ </div>
+
+ <div class="card"><h3>Ask Your Ledger</h3><form class="ask" id="f"><input id="q" placeholder="Ask your PayPal ledger anything…" autocomplete="off"><button class="btn" id="go">Ask</button></form>
   <div class="chips" id="chips"></div></div>
  <div class="card hide" id="ansCard"><div class="answer" id="answer"></div></div>
  <div class="card action hide" id="actCard"><h3>Agent proposes an action</h3><div class="title" id="actTitle"></div>
   <div class="tblwrap" id="actTbl"></div>
   <div class="muted" style="margin-top:12px">Calls <code id="actEp"></code> on the PayPal sandbox. Nothing runs until you confirm.</div>
+  <div id="actPolicy" style="margin-top:12px"></div>
   <div style="display:flex;gap:10px;margin-top:14px"><button class="btn" id="confirm">Confirm</button><button class="btn gray" id="cancel">Cancel</button></div></div>
- <div class="card hide" id="logCard"><h3>Sandbox result log</h3><pre id="log"></pre></div>
+ <div class="card hide" id="logCard"><h3>Sandbox result log</h3><pre id="log"></pre>
+  <div id="askApi" style="margin-top:14px"></div></div>
  <div class="grid2 hide" id="sqlRow"><div class="card"><h3>Generated SQL</h3><pre id="sql"></pre></div>
   <div class="card" id="chartCard"><h3 id="chartTitle">Chart</h3><div id="chart"></div></div></div>
  <div class="card hide" id="resCard"><h3 id="resTitle"></h3><div class="tblwrap" id="res"></div></div>
@@ -44,19 +98,110 @@ function chart(cols,rows,x,y){const xi=cols.indexOf(x),yi=cols.indexOf(y);if(xi<
  const data=rows.slice(0,14).map(r=>[String(r[xi]),Number(r[yi])||0]),max=Math.max(...data.map(d=>d[1]),1e-9),W=560,H=200,bw=Math.min(60,(W-20)/data.length-14);
  let s=`<svg viewBox="0 0 ${W} ${H+10}" width="100%">`;data.forEach((d,i)=>{const x0=10+i*((W-20)/data.length)+7,h=Math.max(2,(H-50)*d[1]/max),yy=H-20-h;
  s+=`<rect x="${x0}" y="${yy}" width="${bw}" height="${h}" fill="#0070e0" rx="2"/><text x="${x0+bw/2}" y="${yy-6}" font-size="11" text-anchor="middle" fill="#1a2233">${esc(+d[1].toFixed(2))}</text><text x="${x0+bw/2}" y="${H-4}" font-size="11" text-anchor="middle" fill="#556">${esc(d[0].slice(0,12))}</text>`});return s+'</svg>'}
+
+// --- Shared: Policy Decision Log + PayPal API Log panels -------------------
+function policyPanel(decision){
+ if(!decision) return '';
+ const rules=decision.rule_checks.map(r=>`<div class="rule"><span class="rchip ${r.status}">${r.status}</span><div class="ruletxt"><b>${esc(r.rule.replace(/_/g,' '))}</b><span>${esc(r.detail)}</span></div></div>`).join('');
+ const keys=(decision.idempotency_keys||[]).map(k=>`<code>${esc(k)}</code>`).join(' ');
+ return `<h3>Policy Decision Log</h3><div class="badgeset"><span class="dbadge ${decision.decision}">${decision.decision.replace(/_/g,' ')}</span><span class="risk">risk: ${decision.risk_level}</span></div>
+  <div class="reason">${esc(decision.reason)}</div>${rules}${keys?`<div class="muted" style="margin-top:8px">Idempotency keys (PayPal-Request-Id): ${keys}</div>`:''}`;
+}
+function apiPanel(entries){
+ if(!entries||!entries.length) return `<h3>Live PayPal API Log</h3><div class="noapi">No PayPal call was made — the policy engine stopped this before it reached PayPal.</div>`;
+ const calls=entries.map(e=>{
+  const req=e.request,res=e.response;
+  return `<div class="apicall"><div class="line"><b>${esc(req.method)}</b> ${esc(req.path)} &nbsp; → &nbsp; <span class="${res.status_code<300?'ok2':'bad'}" style="color:${res.status_code<300?'#0a6e3a':'#a1281f'};font-weight:700">${res.status_code}</span></div>
+   <div class="line" style="color:#556">PayPal-Request-Id: ${esc(req.headers['PayPal-Request-Id']||'')}</div>
+   <pre>${esc(JSON.stringify({request:req.json,response:(()=>{try{return JSON.parse(res.body)}catch{return res.body}})()},null,2))}</pre></div>`;
+ }).join('');
+ return `<h3>Live PayPal API Log</h3>${calls}`;
+}
+
+// --- Judge Mode --------------------------------------------------------
+let judgeState={};
+async function loadScenarios(){
+ const r=await fetch('/api/judge/scenarios');const j=await r.json();
+ $('personaBiz').textContent=`${j.persona.name} · ${j.persona.business} · ${j.persona.location}`;
+ $('personaSummary').textContent=j.persona.summary;
+ $('scenGrid').innerHTML='';
+ j.scenarios.forEach((s,i)=>{
+  const d=document.createElement('div');d.className='scen';d.id='scen_'+s.id;
+  d.innerHTML=`<span class="n">${i+1}</span><div class="t">${esc(s.title)}</div><div class="d">${esc(s.description)}</div>`;
+  d.onclick=()=>runScenario(s.id);$('scenGrid').append(d);
+ });
+}
+async function runScenario(id){
+ document.querySelectorAll('.scen').forEach(e=>e.classList.remove('active'));
+ $('scen_'+id).classList.add('active');
+ ['judgeSqlRow','judgeResWrap','judgeLogWrap'].forEach(i=>show(i,false));
+ $('judgeExtra').innerHTML='';$('judgeQuote').innerHTML='';$('judgeActions').innerHTML='';$('judgeLog').textContent='';
+ $('judgeTitle').textContent='Running…';show('judgeCard');
+ const r=await fetch('/api/judge/run',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({scenario_id:id})});
+ const j=await r.json();
+ if(j.error){$('judgeTitle').textContent='Error';$('judgeAnswer').textContent=j.error;return}
+ judgeState=j;
+ $('judgeTitle').textContent=j.title;
+ $('judgeAnswer').innerHTML=esc(j.answer);
+ if(j.buyer_note) $('judgeQuote').innerHTML=`<div class="quote">Buyer note (untrusted): “${esc(j.buyer_note)}”</div>`;
+ if(j.attempted_sql){
+  $('judgeQuote').innerHTML+=`<div class="quote">Attempted SQL (bypass attempt): <code>${esc(j.attempted_sql)}</code> — sqlguard: ${esc(j.sql_guard_result.status)}${j.sql_guard_result.detail?' ('+esc(j.sql_guard_result.detail)+')':''}</div>`;
+ }
+ if(j.result){
+  $('judgeSql').textContent=j.sql||'';
+  if(j.sql) show('judgeSqlRow');
+  const c=j.chart&&chart(j.result.columns,j.result.rows,j.chart.x,j.chart.y);
+  $('judgeChartCard').classList.toggle('hide',!c);$('judgeSqlRow').style.gridTemplateColumns=c?'':'1fr';
+  if(c){$('judgeChart').innerHTML=c;$('judgeChartTitle').textContent=(j.chart.title||j.chart.y)+' (Judge Mode)'}
+  $('judgeRes').innerHTML=table(j.result.columns,j.result.rows);show('judgeResWrap');
+ }
+ $('judgePolicy').innerHTML=policyPanel(j.policy_decision);
+ $('judgeApi').innerHTML=apiPanel(j.api_log);
+ const actions=[];
+ if(j.action && j.action.token){
+  actions.push({label:(j.action.endpoint.includes('remind')?'Confirm & Send Reminder':'Confirm'),cls:'btn',token:j.action.token,act:'confirm'});
+ }
+ (j.holds||[]).forEach(h=>{
+  actions.push({label:`Approve & Capture Hold (${h.capture_id})`,cls:'btn',token:h.approve_token,act:'approve_hold'});
+  actions.push({label:`Void Hold (${h.capture_id})`,cls:'btn gray',token:h.void_token,act:'void_hold'});
+ });
+ $('judgeActions').innerHTML='';
+ actions.forEach(a=>{
+  const b=document.createElement('button');b.className=a.cls;b.textContent=a.label;
+  b.onclick=async()=>{
+   document.querySelectorAll('#judgeActions button').forEach(x=>x.disabled=true);
+   $('judgeLog').textContent='Resolving…';show('judgeLogWrap');
+   const rr=await fetch('/api/judge/resolve',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:a.token,action:a.act})});
+   const jj=await rr.json();
+   if(jj.error){$('judgeLog').textContent=jj.error;return}
+   $('judgeLog').innerHTML=jj.log.map(l=>esc(l).replace(/→ (2\d\d [^<]*)/,'→ <span class=ok style="color:#0a6e3a">$1</span>').replace(/→ ([45]\d\d.*)/,'→ <span class=bad>$1</span>')).join('\n');
+   $('judgeApi').innerHTML=apiPanel(jj.api_log);
+  };
+  $('judgeActions').append(b);
+ });
+ if(!actions.length && j.policy_decision && j.policy_decision.decision==='BLOCK'){
+  $('judgeActions').innerHTML='<div class="noapi">Blocked by the policy engine — there is nothing to confirm.</div>';
+ }
+}
+loadScenarios();
+
+// --- Ask Your Ledger (live sandbox) -----------------------------------
 async function run(e){e&&e.preventDefault();const q=$('q').value.trim();if(!q)return;$('go').disabled=true;$('go').textContent='Thinking…';
  ['ansCard','actCard','logCard','sqlRow','resCard'].forEach(i=>show(i,false));
  try{const r=await fetch('/api/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({question:q})});const j=await r.json();
   if(j.error){$('answer').textContent=j.error;show('ansCard');return}
   if(j.answer){$('answer').innerHTML=esc(j.answer).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');show('ansCard')}
-  if(j.action){pending=j.action;$('actTitle').textContent=j.action.title;$('actEp').textContent=j.action.endpoint;$('actTbl').innerHTML=table(j.action.columns,j.action.rows,j.action.columns.indexOf('days_overdue'));$('confirm').disabled=false;show('actCard')}
+  if(j.action){pending=j.action;$('actTitle').textContent=j.action.title;$('actEp').textContent=j.action.endpoint||'';$('actTbl').innerHTML=table(j.action.columns||[],j.action.rows||[],(j.action.columns||[]).indexOf('days_overdue'));
+   $('actPolicy').innerHTML=policyPanel(j.action.policy_decision);
+   $('confirm').disabled=!j.action.token;$('confirm').textContent=j.action.token?'Confirm':'Blocked by policy';show('actCard')}
   if(j.result){const R=j.result;$('sql').textContent=R.sql;show('sqlRow');const c=j.chart&&chart(R.columns,R.rows,j.chart.x,j.chart.y);
    $('chartCard').classList.toggle('hide',!c);$('sqlRow').style.gridTemplateColumns=c?'':'1fr';if(c){$('chart').innerHTML=c;$('chartTitle').textContent=(j.chart.title||j.chart.y)+' (Sandbox)'}
    if(!j.action){$('resTitle').textContent=`Results · ${R.rows.length} rows · ${R.ms} ms`;$('res').innerHTML=table(R.columns,R.rows,R.columns.indexOf('days_overdue'));show('resCard')}}
  }catch(err){$('answer').textContent='Something went wrong, please try again.';show('ansCard')}finally{$('go').disabled=false;$('go').textContent='Ask'}}
 $('f').onsubmit=run;
 $('cancel').onclick=()=>{pending=null;show('actCard',false)};
-$('confirm').onclick=async()=>{if(!pending)return;$('confirm').disabled=true;$('log').textContent='Running in sandbox…';show('logCard');
+$('confirm').onclick=async()=>{if(!pending||!pending.token)return;$('confirm').disabled=true;$('log').textContent='Running in sandbox…';show('logCard');
  const r=await fetch('/api/confirm',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token:pending.token})});const j=await r.json();pending=null;
- $('log').innerHTML=j.error?'<span class=bad>'+esc(j.error)+'</span>':j.log.map(l=>esc(l).replace(/→ (2\d\d [^<]*)/,'→ <span class=ok>$1</span>').replace(/→ ([45]\d\d.*)/,'→ <span class=bad>$1</span>')).join('\n')};
+ $('log').innerHTML=j.error?'<span class=bad>'+esc(j.error)+'</span>':j.log.map(l=>esc(l).replace(/→ (2\d\d [^<]*)/,'→ <span class=ok style="color:#0a6e3a">$1</span>').replace(/→ ([45]\d\d.*)/,'→ <span class=bad>$1</span>')).join('\n');
+ $('askApi').innerHTML=j.api_log?apiPanel(j.api_log):''};
 </script></body></html>
